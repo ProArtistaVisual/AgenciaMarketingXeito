@@ -1,0 +1,101 @@
+/* ---------- Reduced motion (OS preference or the floating toggle) ---------- */
+html.reduce-motion {
+  scroll-behavior: auto !important;
+}
+html.reduce-motion main {
+  scroll-behavior: auto;
+}
+/* Freeze parallax layers and looping Framer Motion transforms (custom cursor excluded). */
+html.reduce-motion main [style*="transform"]:not([data-cursor]):not([data-keep-transform]) {
+  transform: none !important;
+}
+/* Disable hover lifts, scales and rotations (Tailwind v4 individual transform props). */
+html.reduce-motion main :is(*:hover, .group:hover *, .group:focus-visible *, [data-active="true"] *),
+html.reduce-motion main *:active {
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+}
+html.reduce-motion .ds-button:hover,
+html.reduce-motion .ds-button:active {
+  transform: none;
+}
+html.reduce-motion .ds-button::after {
+  display: none;
+}
+html.reduce-motion main *,
+html.reduce-motion main *::before,
+html.reduce-motion main *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ---------- Button micro-interactions ---------- */
+.ds-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.45s ease,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ds-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--foreground) 20%, transparent) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ds-button:hover {
+  transform: translateY(-2px);
+}
+.ds-button:hover::after {
+  transform: translateX(120%);
+}
+.ds-button:active {
+  transform: translateY(0) scale(0.97);
+}
+.ds-button-primary:hover {
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.ds-button-secondary:hover {
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* ---------- Cool palette for the marketing network (derived from --primary, keeps its lightness/contrast) ---------- */
+.eco-cool {
+  --eco-blue: var(--primary);
+  --eco-cyan: oklch(from var(--primary) calc(l + 0.03) calc(c * 1.1) calc(h - 28));
+  --eco-deep: oklch(from var(--primary) l c calc(h + 32));
+  --eco-ice: oklch(from var(--primary) calc(l + 0.06) calc(c * 0.45) calc(h - 12));
+  /* Label tones: same hue/chroma, lightness pushed away from the background for legibility */
+  --eco-blue-text: oklch(from var(--eco-blue) calc(l + 0.1) c h);
+  --eco-cyan-text: oklch(from var(--eco-cyan) calc(l + 0.08) c h);
+  --eco-deep-text: oklch(from var(--eco-deep) calc(l + 0.12) c h);
+  --eco-ice-text: oklch(from var(--eco-ice) calc(l + 0.06) c h);
+}
+html.light .eco-cool {
+  --eco-cyan: oklch(from var(--primary) l calc(c * 1.1) calc(h - 28));
+  --eco-ice: oklch(from var(--primary) calc(l - 0.04) calc(c * 0.55) calc(h - 12));
+  --eco-blue-text: oklch(from var(--eco-blue) calc(l - 0.1) c h);
+  --eco-cyan-text: oklch(from var(--eco-cyan) calc(l - 0.12) c h);
+  --eco-deep-text: oklch(from var(--eco-deep) calc(l - 0.1) c h);
+  --eco-ice-text: oklch(from var(--eco-ice) calc(l - 0.12) c h);
+}
+
+/* ---------- Circular theme reveal (View Transitions API) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}

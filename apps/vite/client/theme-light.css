@@ -1,0 +1,36 @@
+/* App-only light palette for Xeito (dark remains the design-system default in :root). */
+html.light {
+  color-scheme: light;
+  --background: hsl(40 33% 95%);
+  --foreground: hsl(30 22% 9%);
+  --card: hsl(40 40% 99%);
+  --card-foreground: hsl(30 22% 9%);
+  --popover: hsl(40 40% 99%);
+  --popover-foreground: hsl(30 22% 9%);
+  --primary: hsl(202 66% 36%);
+  --primary-foreground: hsl(40 33% 97%);
+  --secondary: hsl(35 24% 88%);
+  --secondary-foreground: hsl(30 22% 9%);
+  --muted: hsl(38 26% 90%);
+  --muted-foreground: hsl(32 12% 29%);
+  --accent: hsl(116 80% 26%);
+  --accent-foreground: hsl(40 33% 97%);
+  --border: hsl(36 18% 80%);
+  --input: hsl(36 18% 80%);
+  --ring: hsl(116 80% 26%);
+  --success: hsl(110 62% 30%);
+  --success-foreground: hsl(40 33% 97%);
+  --warning: hsl(30 78% 34%);
+  --warning-foreground: hsl(40 33% 97%);
+  --destructive: hsl(5 70% 48%);
+  --destructive-foreground: hsl(40 33% 97%);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.theme-switching,
+html.theme-switching * {
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, fill 0.5s ease !important;
+}
